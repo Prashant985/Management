@@ -13,9 +13,17 @@ from .serializers import (
     QuestionSerializer, OptionSerializer, AttemptSerializer, SubmitAnswerSerializer,
 )
 
-
 def _is_staff_role(user):
-    return user.is_superuser or user.role in (User.Role.ADMIN, User.Role.COUNSELOR)
+    if not getattr(user, "is_authenticated", False):
+        return False
+
+    return (
+        user.is_superuser
+        or user.role in (
+            User.Role.ADMIN,
+            User.Role.COUNSELOR,
+        )
+    )
 
 
 class QuestionSetViewSet(viewsets.ModelViewSet):
@@ -28,13 +36,27 @@ class QuestionSetViewSet(viewsets.ModelViewSet):
 
     def get_serializer_class(self):
         if self.action == "retrieve":
-            return QuestionSetDetailSerializer if _is_staff_role(self.request.user) else QuestionSetTakeSerializer
+            if (
+                self.request
+                and self.request.user.is_authenticated
+                and _is_staff_role(self.request.user)
+            ):
+                return QuestionSetDetailSerializer
+            return QuestionSetTakeSerializer
+
         return QuestionSetSerializer
 
     def get_queryset(self):
-        qs = super().get_queryset()
-        if not _is_staff_role(self.request.user):
+        qs = QuestionSet.objects.all()
+
+        user = getattr(self.request, "user", None)
+
+        if not user or not user.is_authenticated:
+            return qs.none()
+
+        if not _is_staff_role(user):
             qs = qs.filter(is_active=True)
+
         return qs
 
     def get_permissions(self):
