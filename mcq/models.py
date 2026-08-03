@@ -33,7 +33,7 @@ class QuestionSet(models.Model):
         return self.title
     @property
     def question_count(self):
-        return self.question.count()
+        return self.questions.count()
 
 class Question(models.Model):
 
@@ -105,9 +105,9 @@ class Attempt(models.Model):
 
     def grade(self):
 
-        answers = self.answers.select_related("questions", "selected_options")
+        answers = self.answers.select_related("question", "selected_option")
         total_points = sum(a.question.points for a in answers) or 0
-        earned = sum(a.question.point for a in answers if a.is_correct)
+        earned = sum(a.question.points for a in answers if a.is_correct)
         self.max_score = total_points
         self.score = earned
         self.percentage = round((earned / total_points) * 100, 2) if total_points else 0

@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     'dashboard',
     'reports',
     "drf_spectacular",
+    "books",
     'mcq',
 ]
 

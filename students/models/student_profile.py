@@ -25,6 +25,11 @@ class StudentProfile(models.Model):
     assigned_counselor = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="assigned_students"
     )
+
+    mcq_access = models.BooleanField(
+        default=False,
+        help_text="Whether the student can access the MCQ module."
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -26,6 +26,7 @@ urlpatterns = [
     path("api/dashboard/", include("dashboard.urls")),
     path("api/", include("reports.urls")),
     path("api/mcq/", include("mcq.urls")),
+    path("api/books/", include("books.urls")),
 ]
 
 if settings.DEBUG:

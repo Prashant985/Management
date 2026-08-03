@@ -1,6 +1,7 @@
 from rest_framework import permissions
 
 from .models import User
+from students.models import StudentProfile
 
 
 class IsAdmin(permissions.BasePermission):
@@ -46,3 +47,26 @@ class IsAdminOrCounselorOrReadOnlyOwner(permissions.BasePermission):
             return True
         owner = getattr(obj, "user", None) or getattr(getattr(obj, "student", None), "user", None)
         return owner == user
+
+
+
+class HasMCQAccess(permissions.BasePermission):
+    message = "You do not have permission to access the MCQ module."
+
+    def has_permission(self, request, view):
+        user = request.user
+
+        if not user or not user.is_authenticated:
+            return False
+
+        if user.is_superuser or user.role in (
+            User.Role.ADMIN,
+            User.Role.COUNSELOR,
+        ):
+            return True
+
+        try:
+            student = StudentProfile.objects.get(user=user)
+            return student.mcq_access
+        except StudentProfile.DoesNotExist:
+            return False
