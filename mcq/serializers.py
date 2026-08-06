@@ -5,7 +5,7 @@ from .models import QuestionSet, Question, Option, Attempt, AttemptAnswer
 class OptionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Option
-        fields = ["id", "question", "text", "image", "order", "is_correct"]
+        fields = ["id", "question", "text", "image","audio", "order", "is_correct"]
         extra_kwargs = {"is_correct": {"write_only": False}}
 
 
@@ -13,7 +13,7 @@ class OptionPublicSerializer(serializers.ModelSerializer):
     """Used when serving questions to a student taking the test — hides is_correct."""
     class Meta:
         model = Option
-        fields = ["id", "text", "image", "order"]
+        fields = ["id", "text", "image","audio" ,"order"]
 
 
 class QuestionSerializer(serializers.ModelSerializer):

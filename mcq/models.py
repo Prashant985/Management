@@ -68,6 +68,7 @@ class Option(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="options")
     text = models.CharField(max_length=500, blank=True)
     image = models.ImageField(upload_to="mcq/options/images/", blank=True, null=True)
+    audio = models.FileField(upload_to="mcq/questions/audio/", blank=True, null=True)
     is_correct = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)
 

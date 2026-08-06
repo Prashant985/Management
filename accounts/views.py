@@ -130,8 +130,8 @@ class UserViewSet(viewsets.ModelViewSet):
     """
     queryset = User.objects.all()
     serializer_class = UserSerializer
-    filterset_fields = ["role", "is_email_verified", "is_active_student"]
-    search_fields = ["email", "username", "first_name", "last_name"]
+    filterset_fields = ["role", "is_email_verified", "is_active_student", "province", "district", ]
+    search_fields = ["email", "username", "first_name", "last_name","street_address"]
 
     def get_permissions(self):
         if self.action in ("create", "destroy"):
