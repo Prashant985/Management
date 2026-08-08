@@ -3,9 +3,9 @@ from django.db import models
 
 class Preferences(models.Model):
     class StudyLevel(models.TextChoices):
-        UNDERGRADUATE = "undergraduate", "Undergraduate"
-        POSTGRADUATE = "postgraduate", "Postgraduate"
-        DOCTORATE = "doctorate", "Doctorate"
+        BACHELOR = "bachelor", "Bachelor's"
+        MASTERS = "masters", "Master's"
+        PHD = "phd", "PhD"
 
     class Intake(models.TextChoices):
         SPRING = "spring", "Spring"

@@ -13,7 +13,7 @@ class StudentProfileViewSet(viewsets.ModelViewSet):
 class EducationViewSet(viewsets.ModelViewSet):
     queryset = Education.objects.all()
     serializer_class = EducationSerializer
-    filterset_fields = ["student", "degree_level", "country"]
+    filterset_fields = ["student", "degree_level", "country", "passout_year"]
 
 
 class PreferencesViewSet(viewsets.ModelViewSet):
